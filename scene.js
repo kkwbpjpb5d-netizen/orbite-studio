@@ -22,7 +22,10 @@ const METIERS = [
   ['Toiture', 'M2 13l10-8 10 8M5 11v9h14v-9', 'toiture'],
   ['Serrurerie', 'M8 11V8a4 4 0 0 1 8 0v3M6 11h12v10H6zM12 15v2'],
   ['Énergie solaire', 'M3 18l3-9h12l3 9zM9 9l-1 9M15 9l1 9M4.5 13.5h15M12 2v3M5 4l2 2M19 4l-2 2'],
-  ['Dépannage', 'M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z']
+  ['Dépannage', 'M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z'],
+  ['Peinture', 'M5 3h12v6H5zM11 9v4M9 13h4v8H9z', 'peinture'],
+  ['Paysagiste', 'M5 19c0-8 6-14 15-14 0 9-6 15-14 15M5 19l8-8', 'paysagiste'],
+  ['Réseaux électriques', 'M12 2l-6 20M12 2l6 20M8 9h8M7 14h10M9 4h6', 'reseaux']
 ];
 
 function drawTile(c, i, photo) {
