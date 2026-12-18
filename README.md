@@ -1,4 +1,4 @@
-# Site portfolio — Élan studio
+# Site portfolio — Axio studio
 
 Site statique (HTML, CSS, JS) : accueil en 3D (Three.js), réalisations, modules, offres, méthode et formulaire de diagnostic en 5 étapes.
 
