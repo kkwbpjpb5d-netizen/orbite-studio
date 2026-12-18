@@ -27,6 +27,17 @@
     })(t0);
   }
 
+  /* ---------- Vidéo et photo (affichées si les fichiers existent) ---------- */
+  var vid = document.getElementById('luckyVideo'), fb = document.getElementById('luckyFallback');
+  var src = vid.querySelector('source');
+  function noVideo() { fb.classList.add('is-on'); vid.removeAttribute('controls'); }
+  src.addEventListener('error', noVideo); vid.addEventListener('error', noVideo);
+  fetch(src.getAttribute('src'), { method: 'HEAD' }).then(function (r) { if (!r.ok) noVideo(); }).catch(noVideo);
+  if (vid.networkState === 3) noVideo();
+  var photo = new Image(), ph = document.querySelector('.about__photo');
+  photo.onload = function () { ph.style.backgroundImage = 'url(assets/photo.jpg)'; ph.classList.add('has-img'); };
+  photo.src = 'assets/photo.jpg';
+
   /* ---------- Navigation et apparitions ---------- */
   var nav = document.getElementById('nav');
   function onScroll() { nav.classList.toggle('is-solid', scrollY > 40); }
