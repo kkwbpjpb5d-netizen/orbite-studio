@@ -3,5 +3,10 @@
 window.SITE_CONFIG = {
   supabaseUrl: '',
   supabaseKey: '',
-  bucket: 'diagnostics'
+  bucket: 'diagnostics',
+  // Mettre true une fois les photos déposées dans assets/metiers/1.jpg … 12.jpg
+  photosMetiers: false,
+  // Mettre true une fois assets/lucky-demo.mp4 et assets/photo.jpg déposés
+  videoLucky: false,
+  photoPerso: false
 };

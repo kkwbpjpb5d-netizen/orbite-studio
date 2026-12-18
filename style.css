@@ -267,7 +267,7 @@ input.is-bad{border-color:#E0786B}
   .wrap{width:calc(100% - 40px)}
   .nav{padding:16px 20px}
   .nav .btn{display:none}
-  .hero__inner{padding-top:42vh;padding-top:42svh}
+  .hero__inner{padding-top:47vh;padding-top:47svh}
   .hero h1{font-size:44px}
   .section{padding:96px 0 20px}
   .grid3,.mods,.steps,.fields,.counters,.recap,.values{grid-template-columns:1fr}

@@ -27,16 +27,17 @@
     })(t0);
   }
 
-  /* ---------- Vidéo et photo (affichées si les fichiers existent) ---------- */
+  /* ---------- Vidéo et photo (activées dans config.js) ---------- */
+  var cfg0 = window.SITE_CONFIG || {};
   var vid = document.getElementById('luckyVideo'), fb = document.getElementById('luckyFallback');
-  var src = vid.querySelector('source');
-  function noVideo() { fb.classList.add('is-on'); vid.removeAttribute('controls'); }
-  src.addEventListener('error', noVideo); vid.addEventListener('error', noVideo);
-  fetch(src.getAttribute('src'), { method: 'HEAD' }).then(function (r) { if (!r.ok) noVideo(); }).catch(noVideo);
-  if (vid.networkState === 3) noVideo();
-  var photo = new Image(), ph = document.querySelector('.about__photo');
-  photo.onload = function () { ph.style.backgroundImage = 'url(assets/photo.jpg)'; ph.classList.add('has-img'); };
-  photo.src = 'assets/photo.jpg';
+  if (cfg0.videoLucky) {
+    vid.innerHTML = '<source src="assets/lucky-demo.mp4" type="video/mp4">';
+    vid.addEventListener('error', function () { fb.classList.add('is-on'); }, true);
+  } else { vid.removeAttribute('controls'); vid.removeAttribute('poster'); fb.classList.add('is-on'); }
+  if (cfg0.photoPerso) {
+    var ph = document.querySelector('.about__photo');
+    ph.style.backgroundImage = 'url(assets/photo.jpg)'; ph.classList.add('has-img');
+  }
 
   /* ---------- Navigation et apparitions ---------- */
   var nav = document.getElementById('nav');
