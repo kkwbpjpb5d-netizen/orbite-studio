@@ -141,10 +141,27 @@ if (renderer) {
     const b = canvas.getBoundingClientRect();
     mouse.nx = ((e.clientX - b.left) / b.width) * 2 - 1; mouse.ny = -((e.clientY - b.top) / b.height) * 2 + 1; mouse.on = true;
   });
-  let drag = 0, lastX = null;
-  canvas.parentElement.addEventListener('pointerdown', (e) => { lastX = e.clientX; });
-  addEventListener('pointerup', () => { lastX = null; });
-  addEventListener('pointermove', (e) => { if (lastX !== null) { drag += (e.clientX - lastX) * 0.006; lastX = e.clientX; } });
+  // Faire tourner le globe à la souris ou au doigt, avec de l'élan
+  const hero = canvas.parentElement;
+  const drag = { on: false, x: 0, y: 0, rx: 0, ry: 0, vx: 0, vy: 0 };
+  hero.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('a,button')) return;
+    drag.on = true; drag.x = e.clientX; drag.y = e.clientY; drag.vx = drag.vy = 0;
+    hero.classList.add('is-grabbing');
+  });
+  addEventListener('pointermove', (e) => {
+    if (!drag.on) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY;
+    drag.vy = dx * 0.006; drag.vx = dy * 0.004;
+    drag.ry += drag.vy; drag.rx = Math.max(-0.9, Math.min(0.9, drag.rx + drag.vx));
+  });
+  const endDrag = () => { drag.on = false; hero.classList.remove('is-grabbing'); };
+  addEventListener('pointerup', endDrag); addEventListener('pointercancel', endDrag);
+
+  // Effet "warp" quand on clique sur un bouton (déclenché par main.js)
+  let warpAt = -1;
+  addEventListener('warp', () => { warpAt = performance.now(); });
+
   const ray = new THREE.Raycaster();
 
   // Intro
@@ -167,9 +184,11 @@ if (renderer) {
     const scroll = Math.min(1, Math.max(0, scrollY / (innerHeight * 0.9)));
 
     // Assemblage + ouverture au scroll
-    const open = 1 + scroll * scroll * 2.6;
+    const wt = warpAt < 0 ? 1e9 : (now - warpAt) / 1000;
+    const burst = wt < 0.9 ? ease(wt / 0.9) : wt < 2.4 ? 1 : Math.max(0, 1 - (wt - 2.4) / 1.2);
+    const open = (1 + scroll * scroll * 2.6) * (1 + burst * 2.2);
     let hovered = null;
-    if (mouse.on && !still && T > 2) {
+    if (mouse.on && !still && T > 2 && !drag.on) {
       ray.setFromCamera(new THREE.Vector2(mouse.nx, mouse.ny), camera);
       const hit = ray.intersectObjects(cards, false)[0];
       if (hit) hovered = hit.object;
@@ -188,17 +207,18 @@ if (renderer) {
     core.material.opacity = (1 - scroll) * Math.min(1, T / 2.2);
 
     // Rotation, souris, caméra
-    if (!still) { spin += dt * (0.12 + Math.max(0, 1.4 - T) * 0.9); }
+    if (!still) { spin += dt * (0.12 + Math.max(0, 1.4 - T) * 0.9 + burst * 5); }
+    if (!drag.on) { drag.ry += drag.vy; drag.rx = Math.max(-0.9, Math.min(0.9, drag.rx + drag.vx)); drag.vy *= 0.94; drag.vx *= 0.9; drag.rx *= 0.985; }
     mouse.x += (mouse.tx - mouse.x) * 0.05; mouse.y += (mouse.ty - mouse.y) * 0.05;
-    globe.rotation.y = spin + drag;
-    globe.rotation.x = mouse.y * 0.45 + (still ? 0.2 : Math.sin(now / 5000) * 0.12);
+    globe.rotation.y = spin + drag.ry;
+    globe.rotation.x = drag.rx + mouse.y * 0.35 + (still ? 0.2 : Math.sin(now / 5000) * 0.12);
     globe.rotation.z = mouse.x * -0.12;
     const s = world.userData.s;
     world.scale.setScalar(s);
     world.position.x += (world.userData.x * (1 - scroll) + mouse.x * 0.3 - world.position.x) * 0.06;
     world.position.y += (world.userData.y * (1 - scroll * 0.5) - world.position.y) * 0.06;
     const introCam = still ? 0 : Math.max(0, 1 - T / 2.6);
-    camera.position.z = 10 + introCam * introCam * 6 - scroll * 5.5;
+    camera.position.z = 10 + introCam * introCam * 6 - scroll * 5.5 - burst * 3;
     camera.lookAt(world.position.x * 0.3, world.position.y * 0.3, 0);
     dust.rotation.y = now / 60000; dust.rotation.x = scroll * 0.6;
     renderer.render(scene, camera);

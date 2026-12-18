@@ -48,6 +48,39 @@
   }, { threshold: 0.15 });
   document.querySelectorAll('.reveal').forEach(function (el) { if (!el.closest('.hero')) io.observe(el); });
 
+  /* ---------- Transitions entre sections (façon Lusion) ---------- */
+  var warp = document.getElementById('warp'), warpLabel = document.getElementById('warpLabel');
+  var LABELS = { top: 'Accueil', nous: 'Qui sommes-nous', realisations: 'Réalisations', modules: 'Ce que j\'automatise', offres: 'Offres', methode: 'Méthode', diagnostic: 'Lançons votre projet' };
+  var busy = false;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (!a || e.metaKey || e.ctrlKey) return;
+    var id = a.getAttribute('href').slice(1), target = document.getElementById(id);
+    if (!target) return;
+    e.preventDefault();
+    if (reduce) { target.scrollIntoView(); return; }
+    if (busy) return; busy = true;
+    var fromHero = scrollY < innerHeight * 0.8;
+    if (fromHero) dispatchEvent(new Event('warp'));
+    warpLabel.textContent = LABELS[id] || a.textContent.trim();
+    setTimeout(function () {
+      warp.classList.remove('is-out', 'no-anim'); void warp.offsetWidth; warp.classList.add('is-in');
+    }, fromHero ? 450 : 0);
+    setTimeout(function () {
+      var anchor = id === 'top' ? target : (target.firstElementChild || target);
+      var y = id === 'top' ? 0 : anchor.getBoundingClientRect().top + scrollY - 110;
+      document.documentElement.style.scrollBehavior = 'auto';
+      scrollTo(0, Math.max(0, y));
+      document.documentElement.style.scrollBehavior = '';
+      target.querySelectorAll('.reveal').forEach(function (el) { el.classList.remove('is-in'); setTimeout(function () { el.classList.add('is-in'); }, 500); });
+      warp.classList.add('is-out');
+      setTimeout(function () {
+        warp.classList.add('no-anim'); warp.classList.remove('is-in', 'is-out');
+        busy = false;
+      }, 900);
+    }, (fromHero ? 450 : 0) + 1250);
+  });
+
   /* ---------- Formulaire diagnostic ---------- */
   var form = document.getElementById('diagForm');
   var panes = form.querySelectorAll('.pane[data-step]');

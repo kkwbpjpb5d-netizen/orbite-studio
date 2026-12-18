@@ -42,6 +42,22 @@ svg path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;strok
 .loader__bar{height:2px;background:var(--line)}
 .loader__bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
 
+/* Transition façon Lusion */
+.warp{position:fixed;inset:0;z-index:90;background:#0C0F18;display:flex;align-items:center;justify-content:center;clip-path:inset(100% 0 0 0);pointer-events:none;transition:clip-path .75s cubic-bezier(.77,0,.18,1)}
+.warp.is-in{clip-path:inset(0 0 0 0);pointer-events:auto}
+.warp.is-out{clip-path:inset(0 0 100% 0)}
+.warp.no-anim{transition:none}
+.warp__glow{position:absolute;inset:-20%;background:radial-gradient(40% 40% at 50% 50%,rgba(127,151,207,.35),rgba(127,151,207,0) 70%);animation:glow 1.6s ease-in-out infinite alternate}
+@keyframes glow{to{transform:scale(1.15)}}
+.warp__label{position:relative;margin:0;overflow:hidden;font:500 clamp(40px,8vw,120px)/1.05 var(--display);letter-spacing:-.045em;color:var(--text);padding:0 24px;text-align:center}
+.warp__label span{display:inline-block;transform:translateY(110%);transition:transform .7s cubic-bezier(.2,.8,.2,1) .25s}
+.warp.is-in .warp__label span{transform:none}
+.warp.is-out .warp__label span{transform:translateY(-110%);transition-delay:0s}
+.warp__line{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--accent);transition:width .9s cubic-bezier(.77,0,.18,1) .2s}
+.warp.is-in .warp__line{width:100%}
+.hero{cursor:grab;touch-action:pan-y}
+.hero.is-grabbing{cursor:grabbing;user-select:none}
+
 /* Nav */
 .nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px max(24px,calc((100% - 1280px)/2));transition:background .3s,backdrop-filter .3s,border-color .3s;border-bottom:1px solid transparent}
 .nav.is-solid{background:rgba(10,10,11,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
