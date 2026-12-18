@@ -2,8 +2,8 @@ import * as THREE from './vendor/three.module.min.js';
 
 /* Planète "puzzle" : la sphère est entièrement couverte de cases, une photo de métier par case.
    Les cases arrivent en orbite, s'assemblent, ondulent, se soulèvent et se retournent pour changer de métier.
-   On la fait tourner à la souris ou au doigt. Photos : assets/metiers/1.jpg … 12.jpg (ordre de METIERS),
-   activées avec photosMetiers: true dans config.js. */
+   On la fait tourner à la souris ou au doigt. Photos : assets/metiers/<nom>.jpg, le nom étant le 3e champ de METIERS
+   (un métier sans nom de fichier garde son icône). */
 
 const canvas = document.getElementById('scene');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -12,14 +12,14 @@ try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true 
 
 const METIERS = [
   ['Climatisation', 'M12 2v20M4.9 6.5l14.2 11M4.9 17.5l14.2-11M9 3l3 3 3-3M9 21l3-3 3 3'],
-  ['Plomberie', 'M4 7h7v4h6a3 3 0 0 1 3 3v6h-4v-5H11v1H4zM4 5v4M14 20h8'],
-  ['Électricité', 'M13 2L4 14h7l-1 8 9-12h-7z'],
+  ['Plomberie', 'M4 7h7v4h6a3 3 0 0 1 3 3v6h-4v-5H11v1H4zM4 5v4M14 20h8', 'plomberie'],
+  ['Électricité', 'M13 2L4 14h7l-1 8 9-12h-7z', 'electricite'],
   ['Chauffage', 'M12 22c4 0 7-3 7-7 0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-2 2-5 5-5 8 0 4 3 7 7 7z'],
   ['Alarme & vidéo', 'M3 8l12-4 2 6-12 4zM7 13l1 3h3M17 7l4-1M6 20h6v-4'],
   ['Maçonnerie', 'M3 20h18M5 20V10l7-6 7 6v10M9 20v-6h6v6'],
-  ['Menuiserie', 'M4 20l10-10M14 10l3-3 3 3-3 3zM4 20h5'],
-  ['Peinture', 'M5 3h12v6H5zM11 9v4M9 13h4v8H9z'],
-  ['Toiture', 'M2 13l10-8 10 8M5 11v9h14v-9'],
+  ['Charpente', 'M2 20L12 4l10 16M6 14h12M12 4v16', 'charpente'],
+  ['Plaquiste', 'M3 4h18v6H3zM3 14h18v6H3zM9 4v6M15 14v6', 'plaquiste'],
+  ['Toiture', 'M2 13l10-8 10 8M5 11v9h14v-9', 'toiture'],
   ['Serrurerie', 'M8 11V8a4 4 0 0 1 8 0v3M6 11h12v10H6zM12 15v2'],
   ['Énergie solaire', 'M3 18l3-9h12l3 9zM9 9l-1 9M15 9l1 9M4.5 13.5h15M12 2v3M5 4l2 2M19 4l-2 2'],
   ['Dépannage', 'M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z']
@@ -31,7 +31,10 @@ function drawTile(c, i, photo) {
   if (photo) {
     const s = Math.max(W / photo.width, H / photo.height);
     ctx.drawImage(photo, (W - photo.width * s) / 2, (H - photo.height * s) / 2, photo.width * s, photo.height * s);
-    ctx.fillStyle = 'rgba(20,28,48,.18)'; ctx.fillRect(0, 0, W, H);
+    const g = ctx.createLinearGradient(0, H * 0.55, 0, H); g.addColorStop(0, 'rgba(10,12,20,0)'); g.addColorStop(1, 'rgba(10,12,20,.78)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#F2F2F0'; ctx.font = '500 24px "Space Grotesk", sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText(label, 18, H - 20);
   } else {
     const g = ctx.createLinearGradient(0, 0, W, H);
     g.addColorStop(0, i % 3 === 0 ? '#2A3554' : i % 3 === 1 ? '#1E2436' : '#232B40'); g.addColorStop(1, '#0F1118');
@@ -59,23 +62,25 @@ if (renderer) {
   const globe = new THREE.Group(); world.add(globe);
 
   // Une texture par métier
-  const cfg = window.SITE_CONFIG || {};
   const mats = METIERS.map((_, i) => {
     const c = document.createElement('canvas'); c.width = c.height = 256;
     drawTile(c, i, null);
     const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
     const m = new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide, transparent: true });
-    m.userData = { c, tex, i };
+    m.userData = { c, tex, i, slug: METIERS[i][2] };
     return m;
   });
   const glass = new THREE.MeshBasicMaterial({ color: 0x1a2030, side: THREE.DoubleSide, transparent: true });
-  const redraw = () => mats.forEach((m) => { if (!m.userData.photo) { drawTile(m.userData.c, m.userData.i, null); m.userData.tex.needsUpdate = true; } });
+  const redraw = () => mats.forEach((m) => { drawTile(m.userData.c, m.userData.i, m.userData.photo || null); m.userData.tex.needsUpdate = true; });
   if (document.fonts) document.fonts.ready.then(redraw);
-  if (cfg.photosMetiers) mats.forEach((m) => {
+  mats.forEach((m) => {
+    if (!m.userData.slug) return;
     const img = new Image();
     img.onload = () => { m.userData.photo = img; drawTile(m.userData.c, m.userData.i, img); m.userData.tex.needsUpdate = true; };
-    img.src = 'assets/metiers/' + (m.userData.i + 1) + '.jpg';
+    img.src = 'assets/metiers/' + m.userData.slug + '.jpg';
   });
+  const photoIdx = METIERS.map((x, i) => (x[2] ? i : -1)).filter((i) => i >= 0);
+  const pickTrade = (n) => (photoIdx.length && Math.random() < 0.6 ? photoIdx[n % photoIdx.length] : n % METIERS.length);
 
   // Découpe de la sphère en cases (rangées décalées comme un puzzle)
   const small = innerWidth < 700;
@@ -95,7 +100,7 @@ if (renderer) {
       const dir = new THREE.Vector3(-Math.cos(phM) * Math.sin(mid), Math.cos(mid), Math.sin(phM) * Math.sin(mid)).normalize();
       geo.translate(-dir.x * R, -dir.y * R, -dir.z * R);
       const plain = Math.random() < 0.14;
-      const trade = (k * 7 + r * 3) % METIERS.length; k++;
+      const trade = pickTrade(k * 7 + r * 3); k++;
       const mesh = new THREE.Mesh(geo, plain ? glass : mats[trade]);
       const pivot = new THREE.Group(); pivot.add(mesh);
       const orbit = new THREE.Group(); orbit.add(pivot); globe.add(orbit);
@@ -222,7 +227,7 @@ if (renderer) {
         if (f >= 1) { t.flip = -1; t.swapped = false; }
         else {
           ang = Math.sin(f * Math.PI) * (Math.PI / 2);
-          if (f > 0.5 && !t.swapped) { t.trade = (t.trade + 1 + ((Math.random() * 5) | 0)) % METIERS.length; t.mesh.material = mats[t.trade]; t.swapped = true; }
+          if (f > 0.5 && !t.swapped) { t.trade = pickTrade((Math.random() * 97) | 0); t.mesh.material = mats[t.trade]; t.swapped = true; }
         }
       }
       t.pivot.quaternion.copy(qF.setFromAxisAngle(t.tangent, ang + (1 - p) * 2.5));
