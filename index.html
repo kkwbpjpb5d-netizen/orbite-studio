@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[TON NOM] studio — Sites et applications pour artisans et PME</title>
+<meta name="description" content="Sites vitrines, réservation en ligne et applications de gestion sur mesure pour artisans et PME : planning, bons d'intervention signés, photos chantier, tickets SAV, facturation.">
+<meta property="og:title" content="[TON NOM] studio — Des sites qui donnent envie de vous appeler">
+<meta property="og:description" content="Sites et applications de gestion sur mesure pour artisans et PME.">
+<meta name="theme-color" content="#0A0A0B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__brand">[TON NOM]<span>.</span>studio</div>
+  <div class="loader__count"><span id="loaderCount">0</span>%</div>
+  <div class="loader__bar"><i id="loaderBar"></i></div>
+</div>
+
+<header class="nav" id="nav">
+  <a href="#top" class="brand">[TON NOM]<span>.</span>studio</a>
+  <nav aria-label="Navigation principale">
+    <a href="#realisations">Réalisations</a>
+    <a href="#modules">Ce que j'automatise</a>
+    <a href="#offres">Offres</a>
+    <a href="#methode">Méthode</a>
+  </nav>
+  <a href="#diagnostic" class="btn btn--ghost btn--sm">Demander un devis</a>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="hero__inner wrap">
+    <div class="hero__copy">
+      <p class="eyebrow reveal"><span class="dot"></span>Création de sites &amp; apps — disponible</p>
+      <h1 class="reveal">Des sites qui<br>donnent envie<br>de <em>vous appeler.</em></h1>
+      <p class="lead reveal">Sites vitrines, réservation en ligne et applications sur mesure pour artisans et PME. Design soigné, rapide, et tout est automatisé derrière.</p>
+      <div class="hero__cta reveal">
+        <a href="#diagnostic" class="btn btn--accent">Lancer mon projet <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#realisations" class="btn btn--ghost">Voir les réalisations</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero__foot wrap">
+    <div class="hero__last">
+      <span class="label">Dernière réalisation</span>
+      <span class="hero__lastname">Lucky Installation — app de gestion d'interventions</span>
+    </div>
+    <a href="#realisations" class="scrollhint">Défiler pour découvrir <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>Sites vitrines</span><i></i><span>Planning d'interventions</span><i></i><span>Bons signés sur mobile</span><i></i><span>Photos chantier</span><i></i><span>Tickets SAV</span><i></i><span>Facturation automatique</span><i></i>
+    <span>Sites vitrines</span><i></i><span>Planning d'interventions</span><i></i><span>Bons signés sur mobile</span><i></i><span>Photos chantier</span><i></i><span>Tickets SAV</span><i></i><span>Facturation automatique</span><i></i>
+  </div>
+</div>
+
+<section class="section wrap" id="realisations">
+  <div class="section__head reveal">
+    <p class="eyebrow">01 — Réalisations</p>
+    <h2>Lucky Installation</h2>
+  </div>
+  <div class="case">
+    <div class="case__text reveal">
+      <p class="lead">Une entreprise d'installation qui gérait ses techniciens entre papier, Excel et WhatsApp. Aujourd'hui, tout passe par une seule application, sur ordinateur au bureau et sur téléphone sur le terrain.</p>
+      <ul class="ticks">
+        <li>Planning des interventions affecté à chaque technicien</li>
+        <li>Bons d'intervention signés par le client sur le téléphone</li>
+        <li>Photos chantier rangées automatiquement par intervention</li>
+        <li>Tickets SAV, fichier clients, catalogue et tarifs</li>
+        <li>Pointage des heures et pré-factures sans ressaisie</li>
+        <li>Notifications envoyées aux techniciens</li>
+      </ul>
+      <div class="case__tags"><span>Application web</span><span>Mobile</span><span>Base de données</span><span>Notifications</span></div>
+    </div>
+    <div class="case__visual reveal">
+      <div class="phone" role="img" aria-label="Illustration de l'application : planning du jour d'un technicien">
+        <div class="phone__notch"></div>
+        <div class="phone__screen">
+          <div class="app__top"><span class="app__logo">Lucky</span><span class="app__date">Mardi</span></div>
+          <p class="app__title">Planning du jour</p>
+          <div class="app__card"><b>08:30</b><div><strong>Mise en service PAC</strong><small>Intervention · 2 h</small></div><em class="ok">Signé</em></div>
+          <div class="app__card"><b>11:00</b><div><strong>Entretien climatisation</strong><small>Contrat annuel · 1 h</small></div><em class="ok">Signé</em></div>
+          <div class="app__card app__card--now"><b>14:00</b><div><strong>Dépannage SAV</strong><small>Ticket ouvert · photos</small></div><em>En cours</em></div>
+          <div class="app__card"><b>16:30</b><div><strong>Visite technique</strong><small>Devis à préparer</small></div><em class="todo">À venir</em></div>
+          <div class="app__tabs"><span class="on">Planning</span><span>Bons</span><span>Photos</span><span>SAV</span></div>
+        </div>
+      </div>
+      <p class="case__note">Illustration avec des données fictives : les données des clients restent privées.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap" id="modules">
+  <div class="section__head reveal">
+    <p class="eyebrow">02 — Ce que j'automatise</p>
+    <h2>Une app de gestion à votre façon, montée à partir de briques déjà en service.</h2>
+  </div>
+  <div class="grid3">
+    <article class="tile reveal"><h3>Planning des interventions</h3><p>Glisser-déposer, affectation par technicien, vue jour et semaine.</p></article>
+    <article class="tile reveal"><h3>Bons d'intervention signés</h3><p>Signature du client sur le téléphone, PDF généré et envoyé tout seul.</p></article>
+    <article class="tile reveal"><h3>Photos chantier</h3><p>Avant / après, rangées par intervention et par client.</p></article>
+    <article class="tile reveal"><h3>Tickets SAV</h3><p>Chaque demande suivie jusqu'à la clôture, sans rien perdre.</p></article>
+    <article class="tile reveal"><h3>Fichier clients</h3><p>Historique complet par client, adresse et équipement.</p></article>
+    <article class="tile reveal"><h3>Catalogue &amp; tarifs</h3><p>Vos produits et vos prix, réutilisés dans les bons et les factures.</p></article>
+    <article class="tile reveal"><h3>Heures des techniciens</h3><p>Pointage simple, total par semaine, export pour la paie.</p></article>
+    <article class="tile reveal"><h3>Pré-factures &amp; factures</h3><p>Générées depuis les bons signés, sans ressaisie le soir.</p></article>
+    <article class="tile reveal"><h3>Notifications</h3><p>Le technicien est prévenu de chaque mission, le client aussi.</p></article>
+  </div>
+</section>
+
+<section class="section wrap" id="offres">
+  <div class="section__head reveal">
+    <p class="eyebrow">03 — Offres</p>
+    <h2>Trois formules, un seul niveau d'exigence.</h2>
+  </div>
+  <div class="grid3">
+    <article class="offer reveal">
+      <h3>Vitrine</h3>
+      <p class="offer__price">à partir de <strong>[PRIX] €</strong></p>
+      <ul class="ticks"><li>Site une page ou multi-pages</li><li>Design sur mesure, rapide sur mobile</li><li>Formulaire de contact relié à votre e-mail</li><li>Référencement Google de base</li></ul>
+      <a href="#diagnostic" class="btn btn--ghost">Choisir</a>
+    </article>
+    <article class="offer offer--hl reveal">
+      <span class="offer__badge">Le plus demandé</span>
+      <h3>Vitrine + automatisation</h3>
+      <p class="offer__price">à partir de <strong>[PRIX] €</strong></p>
+      <ul class="ticks"><li>Toute l'offre Vitrine</li><li>Prise de rendez-vous ou demande de devis en ligne</li><li>Réponses automatiques par e-mail</li><li>Tableau de bord des demandes</li></ul>
+      <a href="#diagnostic" class="btn btn--accent">Choisir</a>
+    </article>
+    <article class="offer reveal">
+      <h3>App de gestion sur mesure</h3>
+      <p class="offer__price">sur devis</p>
+      <ul class="ticks"><li>Les modules dont vous avez besoin</li><li>Accès mobile pour chaque technicien</li><li>Votre logo et vos couleurs</li><li>Suivi et évolutions</li></ul>
+      <a href="#diagnostic" class="btn btn--ghost">Faire le diagnostic</a>
+    </article>
+  </div>
+</section>
+
+<section class="section wrap" id="methode">
+  <div class="section__head reveal">
+    <p class="eyebrow">04 — Méthode</p>
+    <h2>De votre premier message à la mise en ligne.</h2>
+  </div>
+  <ol class="steps">
+    <li class="reveal"><span>01</span><h3>Diagnostic</h3><p>Vous remplissez le formulaire ci-dessous et envoyez des photos de vos outils actuels.</p></li>
+    <li class="reveal"><span>02</span><h3>Maquette sous 48 h</h3><p>Vous recevez la maquette de votre site ou de votre application, avec votre logo.</p></li>
+    <li class="reveal"><span>03</span><h3>Construction</h3><p>On ajuste ensemble, puis je construis et je teste avec vos vraies données.</p></li>
+    <li class="reveal"><span>04</span><h3>Mise en ligne &amp; suivi</h3><p>Formation de l'équipe, mise en ligne, puis évolutions quand vous en avez besoin.</p></li>
+  </ol>
+</section>
+
+<section class="section wrap" id="diagnostic">
+  <div class="diag">
+    <aside class="diag__side">
+      <p class="eyebrow">Diagnostic gratuit · 5 min</p>
+      <h2>Votre app de gestion, construite sur votre façon de travailler.</h2>
+      <p class="muted">Répondez à quelques questions et envoyez des photos de vos outils actuels. On vous renvoie une maquette de votre application sous 48 h.</p>
+      <ol class="diag__steps" id="diagSteps">
+        <li><button type="button" data-go="1"><i>1</i>Entreprise</button></li>
+        <li><button type="button" data-go="2"><i>2</i>Équipe</button></li>
+        <li><button type="button" data-go="3"><i>3</i>Outils actuels</button></li>
+        <li><button type="button" data-go="4"><i>4</i>Modules</button></li>
+        <li><button type="button" data-go="5"><i>5</i>Envoi</button></li>
+      </ol>
+    </aside>
+
+    <form class="diag__form" id="diagForm" novalidate>
+      <div class="diag__bar"><span id="diagLabel">Étape 1 sur 5</span><div class="progress"><i id="diagProgress"></i></div></div>
+
+      <fieldset class="pane is-on" data-step="1">
+        <legend>Votre entreprise</legend>
+        <div class="fields">
+          <label>Nom de l'entreprise *<input name="entreprise" required placeholder="Ex. Martin Climatisation"></label>
+          <label>Métier<select name="metier"><option>Climatisation / pompe à chaleur</option><option>Plomberie / chauffage</option><option>Électricité</option><option>Alarme / vidéosurveillance</option><option>Autre</option></select></label>
+          <label>Ville / secteur<input name="ville" placeholder="Ex. Mulhouse et 50 km"></label>
+          <label>Votre nom *<input name="nom" required placeholder="Prénom Nom" autocomplete="name"></label>
+          <label>Téléphone *<input name="telephone" type="tel" required placeholder="06 00 00 00 00" autocomplete="tel"></label>
+          <label>E-mail *<input name="email" type="email" required placeholder="vous@entreprise.fr" autocomplete="email"></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="pane" data-step="2">
+        <legend>Votre équipe</legend>
+        <div class="counters">
+          <div class="counter"><div><strong>Techniciens sur le terrain</strong><small>Chacun aura son accès mobile</small></div>
+            <div class="counter__ctl"><button type="button" data-count="techniciens" data-d="-1" aria-label="Retirer un technicien">−</button><output id="out-techniciens">3</output><button type="button" data-count="techniciens" data-d="1" aria-label="Ajouter un technicien">+</button></div></div>
+          <div class="counter"><div><strong>Personnes au bureau</strong><small>Planning, devis, facturation</small></div>
+            <div class="counter__ctl"><button type="button" data-count="bureau" data-d="-1" aria-label="Retirer une personne">−</button><output id="out-bureau">1</output><button type="button" data-count="bureau" data-d="1" aria-label="Ajouter une personne">+</button></div></div>
+        </div>
+        <p class="q">Interventions par semaine</p>
+        <div class="chips" data-single="volume">
+          <label class="chip"><input type="radio" name="volume" value="Moins de 20"><span>Moins de 20</span></label>
+          <label class="chip"><input type="radio" name="volume" value="20 – 50" checked><span>20 – 50</span></label>
+          <label class="chip"><input type="radio" name="volume" value="50 – 100"><span>50 – 100</span></label>
+          <label class="chip"><input type="radio" name="volume" value="Plus de 100"><span>Plus de 100</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="pane" data-step="3">
+        <legend>Comment vous gérez tout aujourd'hui</legend>
+        <p class="q">Ce que vous utilisez au quotidien (plusieurs choix)</p>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="outils" value="Excel / Google Sheets"><span>Excel / Google Sheets</span></label>
+          <label class="chip"><input type="checkbox" name="outils" value="Papier / carnets"><span>Papier / carnets</span></label>
+          <label class="chip"><input type="checkbox" name="outils" value="WhatsApp"><span>WhatsApp</span></label>
+          <label class="chip"><input type="checkbox" name="outils" value="Agenda Google / Outlook"><span>Agenda Google / Outlook</span></label>
+          <label class="chip"><input type="checkbox" name="outils" value="Logiciel métier"><span>Logiciel métier</span></label>
+          <label class="chip"><input type="checkbox" name="outils" value="Autre"><span>Autre</span></label>
+        </div>
+        <label class="drop" id="drop">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+          <strong>Prenez en photo vos outils actuels</strong>
+          <span>Planning, bons d'intervention, tickets, tableau Excel, carnet… Photos, captures d'écran ou PDF (10 fichiers, 10 Mo chacun au maximum).</span>
+          <input type="file" id="files" name="fichiers" multiple accept="image/*,application/pdf">
+          <span class="drop__btn">Choisir des fichiers</span>
+        </label>
+        <ul class="files" id="fileList"></ul>
+        <label>Ce qui vous fait perdre le plus de temps<textarea name="probleme" rows="3" placeholder="Ex. les techniciens oublient de remplir les bons, on ressaisit tout le soir…"></textarea></label>
+      </fieldset>
+
+      <fieldset class="pane" data-step="4">
+        <legend>Ce que votre app doit faire</legend>
+        <p class="muted">Choisissez les modules. Tous existent déjà et sont adaptés à votre métier.</p>
+        <div class="mods">
+          <label class="mod"><input type="checkbox" name="modules" value="Planning des interventions" checked><span><strong>Planning des interventions</strong><small>Affectation par technicien</small></span></label>
+          <label class="mod"><input type="checkbox" name="modules" value="Bons d'intervention signés" checked><span><strong>Bons d'intervention signés</strong><small>Signature sur téléphone, PDF auto</small></span></label>
+          <label class="mod"><input type="checkbox" name="modules" value="Photos chantier" checked><span><strong>Photos chantier</strong><small>Avant / après par intervention</small></span></label>
+          <label class="mod"><input type="checkbox" name="modules" value="Tickets SAV"><span><strong>Tickets SAV</strong><small>Suivi jusqu'à la clôture</small></span></label>
+          <label class="mod"><input type="checkbox" name="modules" value="Fichier clients"><span><strong>Fichier clients</strong><small>Historique par client</small></span></label>
+          <label class="mod"><input type="checkbox" name="modules" value="Catalogue & tarifs"><span><strong>Catalogue &amp; tarifs</strong><small>Produits et prix réutilisés</small></span></label>
+          <label class="mod"><input type="checkbox" name="modules" value="Heures des techniciens"><span><strong>Heures des techniciens</strong><small>Pointage, total semaine</small></span></label>
+          <label class="mod"><input type="checkbox" name="modules" value="Pré-factures & factures"><span><strong>Pré-factures &amp; factures</strong><small>Depuis les bons signés</small></span></label>
+          <label class="mod"><input type="checkbox" name="modules" value="Notifications"><span><strong>Notifications</strong><small>Chaque mission annoncée</small></span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="pane" data-step="5">
+        <legend>Récapitulatif</legend>
+        <div class="recap" id="recap"></div>
+        <label class="consent"><input type="checkbox" name="consentement" id="consent"> J'accepte d'être recontacté au sujet de mon projet. Mes informations ne sont utilisées que pour ce projet.</label>
+        <input type="text" name="site_web" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      </fieldset>
+
+      <div class="pane pane--done" id="done" hidden>
+        <span class="done__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+        <h3>C'est envoyé.</h3>
+        <p class="muted">Merci ! Sous 48 h, vous recevez une maquette de votre application avec vos modules et votre logo.</p>
+      </div>
+
+      <p class="diag__err" id="diagErr" role="alert"></p>
+      <div class="diag__nav" id="diagNav">
+        <button type="button" class="btn btn--ghost" id="prev">Retour</button>
+        <button type="button" class="btn btn--accent" id="next">Continuer <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot wrap">
+  <div class="foot__big">Un projet ? <a href="#diagnostic">Parlons-en.</a></div>
+  <div class="foot__row">
+    <a href="#top" class="brand">[TON NOM]<span>.</span>studio</a>
+    <div class="foot__links">
+      <a href="[LIEN LINKEDIN]" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:[TON E-MAIL]">[TON E-MAIL]</a>
+    </div>
+    <small>© <span id="year"></span> [TON NOM] studio</small>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script type="module" src="scene.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
